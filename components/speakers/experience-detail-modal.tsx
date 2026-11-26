@@ -23,7 +23,7 @@ interface ExperienceDetailModalProps {
 export function ExperienceDetailModal({ experience, open, onOpenChange, speakerSlug, speakerName }: ExperienceDetailModalProps) {
     const shareUrl =
         typeof window !== "undefined"
-            ? `${window.location.origin}${speakerSlug ? `/speakers/${speakerSlug}` : window.location.pathname}`
+            ? `${window.location.origin}${speakerSlug ? `/speakers/${speakerSlug}` : window.location.pathname}${experience.id ? `?talk=${experience.id}` : ""}`
             : ""
 
     const formatDate = (dateString: string) => {

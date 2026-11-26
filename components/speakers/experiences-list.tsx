@@ -58,6 +58,48 @@ export function ExperiencesList({ speakerId, speakerSlug, speakerName, onCountCh
         fetchExperiences()
     }, [speakerId, speakerSlug, onCountChange])
 
+    // Handle deep-linking to a specific talk via ?talk=<id>
+    useEffect(() => {
+        if (typeof window === "undefined") return
+        const params = new URLSearchParams(window.location.search)
+        const talkId = params.get("talk")
+        if (!talkId) return
+
+        if (experiences.length > 0) {
+            const found = experiences.find((exp) => exp.id === talkId || exp.feedback_slug === talkId)
+            if (found) {
+                setSelectedExperience(found)
+                return
+            }
+        }
+
+        if (!loading) {
+            experiencesApi.getExperience(talkId)
+                .then((exp) => {
+                    if (exp) setSelectedExperience(exp)
+                })
+                .catch(() => {})
+        }
+    }, [experiences, loading])
+
+    const handleSelectExperience = (experience: SpeakerExperience) => {
+        setSelectedExperience(experience)
+        if (typeof window !== "undefined" && experience.id) {
+            const url = new URL(window.location.href)
+            url.searchParams.set("talk", experience.id)
+            window.history.replaceState({}, "", url.toString())
+        }
+    }
+
+    const handleCloseModal = () => {
+        setSelectedExperience(null)
+        if (typeof window !== "undefined") {
+            const url = new URL(window.location.href)
+            url.searchParams.delete("talk")
+            window.history.replaceState({}, "", url.toString())
+        }
+    }
+
     const formatDate = (dateString: string) => {
         try {
             const date = new Date(dateString)
@@ -104,7 +146,7 @@ export function ExperiencesList({ speakerId, speakerSlug, speakerName, onCountCh
                 <Card 
                     key={experience.id} 
                     className="group hover:shadow-lg transition-all duration-300 overflow-hidden cursor-pointer"
-                    onClick={() => setSelectedExperience(experience)}
+                    onClick={() => handleSelectExperience(experience)}
                 >
                     <div className="flex flex-col sm:flex-row gap-0">
                         {/* Generated cover image */}
@@ -207,7 +249,9 @@ export function ExperiencesList({ speakerId, speakerSlug, speakerName, onCountCh
                     speakerSlug={speakerSlug}
                     speakerName={speakerName}
                     open={!!selectedExperience}
-                    onOpenChange={(open) => !open && setSelectedExperience(null)}
+                    onOpenChange={(open) => {
+                        if (!open) handleCloseModal()
+                    }}
                 />
             )}
         </div>

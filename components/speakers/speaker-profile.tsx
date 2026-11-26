@@ -53,8 +53,11 @@ export function SpeakerProfile({ id, initialData }: SpeakerProfileProps) {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
+      const talk = params.get('talk');
       const tab = params.get('tab');
-      if (tab && ['overview', 'talks', 'badges', 'reviews', 'contact', 'followers', 'following'].includes(tab)) {
+      if (talk) {
+        setActiveTab('talks');
+      } else if (tab && ['overview', 'talks', 'badges', 'reviews', 'contact', 'followers', 'following'].includes(tab)) {
         setActiveTab(tab as any);
       }
     }
