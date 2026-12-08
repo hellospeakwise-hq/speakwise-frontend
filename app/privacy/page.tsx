@@ -123,6 +123,20 @@ export default function PrivacyPage() {
             </div>
           </section>
 
+          <section id="account-deletion" className="space-y-4">
+            <h2 className="text-2xl font-semibold">🗑️ SpeakWise Account &amp; Data Deletion</h2>
+            <p className="text-muted-foreground leading-relaxed">
+              You can permanently delete your SpeakWise account directly inside the SpeakWise mobile app by going to{" "}
+              <strong>Profile → Delete Account</strong> and confirming deletion, or by emailing{" "}
+              <strong>privacy@speakwise.com</strong> from your registered email address with the subject{" "}
+              <strong>&quot;SpeakWise Account Deletion Request&quot;</strong> (processed within 7 business days).
+            </p>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li>• <strong>Deleted immediately:</strong> Account credentials (email, username), speaker profile details (name, bio, avatar photo, social links, skills), bookmarks, followed speakers, and notifications.</li>
+              <li>• <strong>Retained:</strong> Anonymized talk feedback scores (without personal identifiers) and standard security/audit logs (purged after 30 days).</li>
+            </ul>
+          </section>
+
           <section className="space-y-4">
             <h2 className="text-2xl font-semibold">🌍 International Data Transfers</h2>
             <p className="text-muted-foreground leading-relaxed">
