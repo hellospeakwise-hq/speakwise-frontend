@@ -17,6 +17,7 @@ import {
   Settings,
   Plus,
   MessageSquare,
+  StellarIcon,
 } from "@/components/icons"
 
 // ACRU Components
@@ -46,6 +47,10 @@ const QrQuickAccess = dynamic(
   () => import("@/components/dashboard/speaker/qr-quick-access").then((m) => m.QrQuickAccess),
   { loading: () => <div className="h-36 animate-pulse rounded-2xl bg-muted" /> },
 )
+const SpeakerWalletSection = dynamic(
+  () => import("@/components/dashboard/speaker/speaker-wallet-section").then((m) => m.SpeakerWalletSection),
+  { loading: () => <div className="h-48 animate-pulse rounded-2xl bg-muted" /> },
+)
 
 const TAB_CLASS =
   "rounded-full data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-xs text-muted-foreground hover:text-foreground transition-all px-4 py-1.5 text-xs sm:text-sm font-medium"
@@ -53,6 +58,12 @@ const TAB_CLASS =
 export function SpeakerDashboardView() {
   const { user } = useAuth()
   const [activeTab, setActiveTab] = useState("overview")
+
+  // Allow deep links like /dashboard/speaker?tab=wallet
+  useEffect(() => {
+    const tab = new URLSearchParams(window.location.search).get("tab")
+    if (tab) setActiveTab(tab)
+  }, [])
   const [avgRating, setAvgRating] = useState<number | null>(null)
   const [totalFeedback, setTotalFeedback] = useState<number>(0)
   const [profileCompletion, setProfileCompletion] = useState<number>(0)
@@ -199,6 +210,10 @@ export function SpeakerDashboardView() {
               <Award className="h-3.5 w-3.5 text-amber-500" />
               Web3 Badges
             </TabsTrigger>
+            <TabsTrigger value="wallet" className={`${TAB_CLASS} inline-flex items-center gap-1.5`}>
+              <StellarIcon className="h-4 w-4" />
+              Gift Wallet
+            </TabsTrigger>
           </TabsList>
         </div>
 
@@ -271,6 +286,10 @@ export function SpeakerDashboardView() {
 
         <TabsContent value="badges" className="mt-6">
           <BadgesGallery isOwner={true} />
+        </TabsContent>
+
+        <TabsContent value="wallet" className="mt-6">
+          <SpeakerWalletSection />
         </TabsContent>
       </Tabs>
       </div>

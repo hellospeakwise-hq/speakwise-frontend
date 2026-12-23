@@ -19,6 +19,8 @@ import { useAuth } from '@/contexts/auth-context';
 import { ExperiencesList } from './experiences-list';
 import { BadgesGallery, type UserBadgeState } from '@/components/badges/badges-gallery';
 import { AwardBadgeIcon } from '@/components/badges/award-badge-icon';
+import { GiftSpeakerModal } from './gift-speaker-modal';
+import { giftsApi, type SpeakerGiftOptions } from '@/lib/api/giftsApi';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000';
 
@@ -38,6 +40,9 @@ export function SpeakerProfile({ id, initialData }: SpeakerProfileProps) {
   const [followersCount, setFollowersCount] = useState(initialData?.followers_count ?? 0);
   const [followingCount, setFollowingCount] = useState(initialData?.following_count ?? 0);
   const [followLoading, setFollowLoading] = useState(false);
+  const [giftModalOpen, setGiftModalOpen] = useState(false);
+  const [giftOptions, setGiftOptions] = useState<SpeakerGiftOptions | null>(null);
+  const [giftTalkId, setGiftTalkId] = useState<string | null>(null);
 
   const isOwnProfile = useMemo(() => Boolean(
     isAuthenticated &&
@@ -61,6 +66,31 @@ export function SpeakerProfile({ id, initialData }: SpeakerProfileProps) {
         setActiveTab(tab as any);
       }
     }
+  }, []);
+
+  // Only offer "Gift on Stellar" when the speaker's wallet can receive payments
+  useEffect(() => {
+    const slug = speaker?.slug || id;
+    if (!slug) return;
+    let active = true;
+    giftsApi
+      .getSpeakerGiftOptions(slug)
+      .then((opts) => {
+        if (active) setGiftOptions(opts);
+      })
+      .catch(() => {
+        if (active) setGiftOptions(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [speaker?.slug, id]);
+
+  // Pre-select the talk when arriving from a talk link (?talk=<id>)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const talk = new URLSearchParams(window.location.search).get('talk');
+    if (talk) setGiftTalkId(talk);
   }, []);
 
   const prefersReduced = useReducedMotion();
@@ -411,16 +441,17 @@ export function SpeakerProfile({ id, initialData }: SpeakerProfileProps) {
                 )
               )}
 
-              {/* Sponsor / Gift (Web3 teaser) */}
-              <Button
-                disabled
-                variant="outline"
-                className="w-full h-8 text-sm font-medium rounded-md gap-1.5 cursor-not-allowed relative overflow-hidden"
-              >
-                <Sparkles className="h-3.5 w-3.5 text-muted-foreground" />
-                <span className="text-muted-foreground">Support on-chain</span>
-                <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] bg-muted text-muted-foreground border border-border px-1.5 py-0.5 rounded-full">Soon</span>
-              </Button>
+              {/* Own profile: show whether visitors can see the gift button */}
+              {isOwnProfile && (
+                <Link
+                  href="/dashboard/speaker?tab=wallet"
+                  className="block text-xs text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {giftOptions?.accepts_gifts
+                    ? "✓ Visitors can gift you on Stellar. Manage wallet →"
+                    : "Set up your gift wallet so visitors can tip you →"}
+                </Link>
+              )}
 
               {/* Request as speaker */}
               {isOwnProfile ? null : isAuthenticated ? (
@@ -437,6 +468,32 @@ export function SpeakerProfile({ id, initialData }: SpeakerProfileProps) {
                     Request as Speaker
                   </Button>
                 </Link>
+              )}
+
+              {/* Gift / Support on Stellar */}
+              {!isOwnProfile && giftOptions?.accepts_gifts && (
+              <motion.div
+                className="mt-2 flex justify-center"
+                animate={prefersReduced ? {} : { y: [0, -3, 0] }}
+                transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                whileHover={prefersReduced ? {} : { scale: 1.02 }}
+                whileTap={prefersReduced ? {} : { scale: 0.98 }}
+              >
+                <Button
+                  variant="ghost"
+                  onClick={() => setGiftModalOpen(true)}
+                  className="w-full h-10 px-0 justify-center items-center text-base font-semibold rounded-md gap-2 bg-transparent hover:bg-transparent hover:opacity-80 text-foreground border-0 transition-opacity"
+                >
+                  <span>Gift on</span>
+                  <Image
+                    src="/stellar.svg"
+                    alt="Stellar"
+                    width={48}
+                    height={20}
+                    className="h-5 w-auto dark:invert"
+                  />
+                </Button>
+              </motion.div>
               )}
             </div>
 
@@ -1171,6 +1228,16 @@ export function SpeakerProfile({ id, initialData }: SpeakerProfileProps) {
           </motion.main>
         </div>
       </div>
+
+      <GiftSpeakerModal
+        open={giftModalOpen}
+        onOpenChange={setGiftModalOpen}
+        speakerSlug={speaker?.slug || id}
+        speakerName={speakerName}
+        talkId={giftTalkId}
+        acceptsUsdc={Boolean(giftOptions?.accepts_usdc)}
+        acceptsMobileMoney={Boolean(giftOptions?.accepts_mobile_money)}
+      />
     </div>
   );
 }

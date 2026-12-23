@@ -10,7 +10,7 @@ export default function TermsPage() {
             Please read these Terms of Service carefully before using SpeakWise. By using our platform, you agree to these terms.
           </p>
           <p className="text-sm text-muted-foreground mt-4">
-            Last updated: October 4, 2025
+            Last updated: December 23, 2026
           </p>
         </div>
 
@@ -33,6 +33,7 @@ export default function TermsPage() {
                 <li>• Speakers to build public portfolios of their speaking engagements</li>
                 <li>• Organizers to manage events and collect structured feedback</li>
                 <li>• External users to discover and request speakers for events</li>
+                <li>• Supporters to send voluntary gifts to speakers on the Stellar network</li>
               </ul>
             </div>
           </section>
@@ -121,6 +122,44 @@ export default function TermsPage() {
                   All feedback is processed anonymously after verification. We cannot and will not reveal feedback sources. Manipulation of the feedback system is prohibited.
                 </p>
               </div>
+            </div>
+          </section>
+
+          <section id="gifts" className="space-y-6 scroll-mt-24">
+            <h2 className="text-2xl font-semibold">🎁 Speaker Gifts on Stellar</h2>
+            <div className="space-y-4">
+              <div className="bg-green-50 dark:bg-green-900/20 p-6 rounded-lg border border-green-200 dark:border-green-800">
+                <h4 className="font-medium text-green-800 dark:text-green-200 mb-2">🔐 Non-Custodial: SpeakWise Never Holds Your Money</h4>
+                <p className="text-sm text-green-700 dark:text-green-300">
+                  Gifts are sent directly from the sender&apos;s Stellar wallet to the speaker&apos;s Stellar wallet. SpeakWise does not hold, store, or control gift funds, and never has access to anyone&apos;s private keys or secret phrases. SpeakWise is not a bank, money transmitter, or payment processor for these gifts.
+                </p>
+              </div>
+
+              <h3 className="text-xl font-medium">For Senders</h3>
+              <ul className="space-y-2 text-muted-foreground">
+                <li>• Gifts are voluntary and do not buy any product, service, or benefit</li>
+                <li>• Stellar payments are final: they cannot be reversed, cancelled, or refunded by SpeakWise</li>
+                <li>• Check the amount, asset (USDC or XLM), and memo before you approve a payment</li>
+                <li>• A small Stellar network fee (a fraction of a cent) is paid by the sender</li>
+                <li>• Your name and message are shown to the speaker; leave them blank to gift anonymously</li>
+              </ul>
+
+              <h3 className="text-xl font-medium">For Speakers</h3>
+              <ul className="space-y-2 text-muted-foreground">
+                <li>• You are responsible for your own wallet and for keeping your secret key or recovery phrase safe</li>
+                <li>• SpeakWise will never ask for your secret key or recovery phrase. Never share it with anyone</li>
+                <li>• Only link a wallet address you control; gifts sent to a wrong address cannot be recovered</li>
+                <li>• You are responsible for any taxes or reporting obligations on gifts you receive</li>
+                <li>• Speaker profiles must not use gifts for fraud, money laundering, or other illegal purposes</li>
+              </ul>
+
+              <h3 className="text-xl font-medium">Our Role and Limits</h3>
+              <ul className="space-y-2 text-muted-foreground">
+                <li>• SpeakWise shows payment details and records gifts it can confirm on the Stellar network</li>
+                <li>• We are not responsible for losses caused by wallet apps, the Stellar network, exchanges, or user error</li>
+                <li>• The value of XLM and USDC can change; SpeakWise gives no financial advice</li>
+                <li>• We may disable gifting for any profile that violates these Terms</li>
+              </ul>
             </div>
           </section>
 

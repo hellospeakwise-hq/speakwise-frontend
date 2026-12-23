@@ -13,6 +13,7 @@ import {
   Mic,
   Award,
   ChevronDown,
+  StellarIcon,
 } from "@/components/icons"
 
 // Desktop feature components adapted for mobile
@@ -39,12 +40,24 @@ const QrQuickAccess = dynamic(
   () => import("@/components/dashboard/speaker/qr-quick-access").then((m) => m.QrQuickAccess),
   { loading: () => <div className="h-36 animate-pulse rounded-3xl bg-muted" /> },
 )
+const SpeakerWalletSection = dynamic(
+  () => import("@/components/dashboard/speaker/speaker-wallet-section").then((m) => m.SpeakerWalletSection),
+  { loading: () => <div className="h-48 animate-pulse rounded-3xl bg-muted" /> },
+)
 
-type MobileTab = "overview" | "upcoming" | "feedback" | "talks" | "badges"
+type MobileTab = "overview" | "upcoming" | "feedback" | "talks" | "badges" | "wallet"
 
 export function MobileSpeakerDashboard() {
   const { user } = useAuth()
   const [activeTab, setActiveTab] = useState<MobileTab>("overview")
+
+  // Allow deep links like /dashboard/speaker?tab=wallet
+  useEffect(() => {
+    const tab = new URLSearchParams(window.location.search).get("tab")
+    if (tab && ["overview", "upcoming", "feedback", "talks", "badges", "wallet"].includes(tab)) {
+      setActiveTab(tab as MobileTab)
+    }
+  }, [])
   const [avgRating, setAvgRating] = useState<number>(0)
   const [totalFeedback, setTotalFeedback] = useState<number>(0)
   const [profileCompletion, setProfileCompletion] = useState<number>(0)
@@ -202,6 +215,18 @@ export function MobileSpeakerDashboard() {
         >
           Badges
         </button>
+
+        <button
+          onClick={() => setActiveTab("wallet")}
+          className={`px-5 py-2.5 rounded-full text-xs font-semibold transition-all shrink-0 inline-flex items-center gap-1.5 ${
+            activeTab === "wallet"
+              ? "bg-foreground text-background shadow-xs"
+              : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
+          }`}
+        >
+          <StellarIcon className="h-3.5 w-3.5" />
+          <span>Gift Wallet</span>
+        </button>
       </div>
 
       {/* ── TAB 1: OVERVIEW (ALL DESKTOP STUFF IN MOBILE BRANDING) ───────────── */}
@@ -349,6 +374,13 @@ export function MobileSpeakerDashboard() {
       {activeTab === "badges" && (
         <div className="space-y-4 animate-in fade-in duration-200">
           <BadgesGallery isOwner={true} />
+        </div>
+      )}
+
+      {/* ── TAB 6: GIFT WALLET ───────────────────────────────────────────────── */}
+      {activeTab === "wallet" && (
+        <div className="space-y-4 animate-in fade-in duration-200">
+          <SpeakerWalletSection />
         </div>
       )}
     </div>
