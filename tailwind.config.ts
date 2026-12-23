@@ -60,7 +60,7 @@ const config = {
       },
       fontFamily: {
         sans: [
-          "var(--font-sans)",
+          "var(--font-sans, -apple-system)",
           "-apple-system",
           "BlinkMacSystemFont",
           '"Segoe UI"',
@@ -70,7 +70,7 @@ const config = {
           "sans-serif",
         ],
         heading: [
-          "var(--font-heading)",
+          "var(--font-heading, -apple-system)",
           "-apple-system",
           "BlinkMacSystemFont",
           '"Segoe UI"',

@@ -17,7 +17,8 @@ import {
   Settings,
   Plus,
   MessageSquare,
-} from "lucide-react"
+  StellarIcon,
+} from "@/components/icons"
 
 // ACRU Components
 import { AcruHeroChart } from "@/components/dashboard/speaker/acru/AcruHeroChart"
@@ -46,13 +47,23 @@ const QrQuickAccess = dynamic(
   () => import("@/components/dashboard/speaker/qr-quick-access").then((m) => m.QrQuickAccess),
   { loading: () => <div className="h-36 animate-pulse rounded-2xl bg-muted" /> },
 )
+const SpeakerWalletSection = dynamic(
+  () => import("@/components/dashboard/speaker/speaker-wallet-section").then((m) => m.SpeakerWalletSection),
+  { loading: () => <div className="h-48 animate-pulse rounded-2xl bg-muted" /> },
+)
 
 const TAB_CLASS =
-  "rounded-none border-b-2 border-transparent data-[state=active]:border-foreground data-[state=active]:text-foreground data-[state=active]:bg-transparent text-muted-foreground hover:text-foreground transition-colors px-3 pb-3 pt-1 text-sm font-medium"
+  "rounded-full data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-xs text-muted-foreground hover:text-foreground transition-all px-4 py-1.5 text-xs sm:text-sm font-medium"
 
 export function SpeakerDashboardView() {
   const { user } = useAuth()
   const [activeTab, setActiveTab] = useState("overview")
+
+  // Allow deep links like /dashboard/speaker?tab=wallet
+  useEffect(() => {
+    const tab = new URLSearchParams(window.location.search).get("tab")
+    if (tab) setActiveTab(tab)
+  }, [])
   const [avgRating, setAvgRating] = useState<number | null>(null)
   const [totalFeedback, setTotalFeedback] = useState<number>(0)
   const [profileCompletion, setProfileCompletion] = useState<number>(0)
@@ -180,8 +191,8 @@ export function SpeakerDashboardView() {
 
       {/* ── NAVIGATION TABS ──────────────────────────────────────────────────── */}
       <Tabs defaultValue="overview" value={activeTab} onValueChange={setActiveTab}>
-        <div className="border-b border-border/70 pb-0">
-          <TabsList className="w-full justify-start overflow-x-auto scrollbar-none bg-transparent rounded-none p-0 h-auto gap-1 flex-nowrap">
+        <div className="pb-1">
+          <TabsList className="w-fit max-w-full justify-start overflow-x-auto scrollbar-none bg-muted/50 dark:bg-[#131317] border border-border/60 rounded-full p-1 h-auto gap-1 flex-nowrap">
             <TabsTrigger value="overview" className={TAB_CLASS}>
               Overview
             </TabsTrigger>
@@ -198,6 +209,10 @@ export function SpeakerDashboardView() {
             <TabsTrigger value="badges" className={`${TAB_CLASS} inline-flex items-center gap-1.5`}>
               <Award className="h-3.5 w-3.5 text-amber-500" />
               Web3 Badges
+            </TabsTrigger>
+            <TabsTrigger value="wallet" className={`${TAB_CLASS} inline-flex items-center gap-1.5`}>
+              <StellarIcon className="h-4 w-4" />
+              Gift Wallet
             </TabsTrigger>
           </TabsList>
         </div>
@@ -271,6 +286,10 @@ export function SpeakerDashboardView() {
 
         <TabsContent value="badges" className="mt-6">
           <BadgesGallery isOwner={true} />
+        </TabsContent>
+
+        <TabsContent value="wallet" className="mt-6">
+          <SpeakerWalletSection />
         </TabsContent>
       </Tabs>
       </div>

@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Image from "next/image"
 import { Speaker } from "@/lib/api/speakerApi"
-import { Eye } from "lucide-react"
+import { Eye } from "@/components/icons"
 import { getAvatarUrl } from "@/lib/utils"
 
 interface SpeakersCarouselProps {

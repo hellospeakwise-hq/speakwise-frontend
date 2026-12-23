@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
-import { Github, Linkedin, Twitter, Instagram } from "lucide-react"
+import { Github, Linkedin, Twitter, Instagram } from "@/components/icons"
 import { fetchTeamMembers, TeamMember } from "@/lib/api/teamApi"
 
 export function AboutTeam() {

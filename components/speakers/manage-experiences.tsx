@@ -4,7 +4,7 @@ import { useEffect, useState, useCallback } from "react"
 import {
     Pencil, Trash2, Loader2, Calendar, ExternalLink, Video,
     FileText, QrCode, Copy, Check, ToggleLeft, ToggleRight,
-} from "lucide-react"
+} from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import {
     Card,

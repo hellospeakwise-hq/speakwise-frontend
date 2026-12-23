@@ -1,6 +1,6 @@
 'use client'
 
-import { Calendar, MapPin, Globe, Search, Filter } from "lucide-react"
+import { Calendar, MapPin, Globe, Search, Filter } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"

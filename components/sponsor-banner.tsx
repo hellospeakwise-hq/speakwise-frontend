@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { X, Heart, Zap } from 'lucide-react'
+import { X, Heart, Zap } from "@/components/icons"
 import { Button } from '@/components/ui/button'
 
 export function SponsorBanner() {

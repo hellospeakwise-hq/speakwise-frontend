@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
-import { Download, X } from 'lucide-react'
+import { Download, X } from "@/components/icons"
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>

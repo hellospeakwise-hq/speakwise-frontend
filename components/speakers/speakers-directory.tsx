@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { Input } from "@/components/ui/input"
-import { Loader2, Search, SlidersHorizontal } from "lucide-react"
+import { Loader2, Search, SlidersHorizontal } from "@/components/icons"
 import { speakerApi, type Speaker } from "@/lib/api/speakerApi"
 import {
   Select,

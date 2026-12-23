@@ -1,6 +1,6 @@
 'use client'
 
-import { Calendar, ExternalLink, Video, X } from "lucide-react"
+import { Calendar, ExternalLink, Video, X } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import {
     Dialog,

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from "react"
-import { CalendarIcon, Loader2, Plus, Link as LinkIcon, Video } from "lucide-react"
+import { CalendarIcon, Loader2, Plus, Link as LinkIcon, Video } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import {
     Dialog,

@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
-import { ZoomIn, ZoomOut, RotateCw, Check, X } from 'lucide-react'
+import { ZoomIn, ZoomOut, RotateCw, Check, X } from "@/components/icons"
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
 

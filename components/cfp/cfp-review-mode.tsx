@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import {
     X, SkipForward, ArrowRight, Loader2,
     Trophy, RefreshCw, ExternalLink
-} from 'lucide-react'
+} from "@/components/icons"
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import {

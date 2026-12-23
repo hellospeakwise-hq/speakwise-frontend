@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { BADGE_DEFINITIONS, BadgeDefinition } from '@/lib/contracts/badges';
 import { BadgeCard, BadgeStatus } from './badge-card';
 import { Button } from '@/components/ui/button';
-import { Sparkles, Trophy, ShieldCheck, CheckCircle2, Info } from 'lucide-react';
+import { Sparkles, Trophy, ShieldCheck, CheckCircle2, Info } from "@/components/icons";
 import {
   Tooltip,
   TooltipContent,
@@ -216,48 +216,136 @@ export function BadgesGallery({
   };
 
 
+  const progressSegments = 14
+  const badgeProgressPct = badgesList.length > 0 ? Math.round((mintedCount / badgesList.length) * 100) : 0
+  const filledSegments = Math.round((badgeProgressPct / 100) * progressSegments)
+
+  const tierTiles = [
+    { label: 'Bronze Tier', value: `${bronzeCount}`, unit: 'badges', accent: 'bg-orange-400' },
+    { label: 'Silver Tier', value: `${silverCount}`, unit: 'badges', accent: 'bg-slate-300' },
+    { label: 'Gold Tier', value: `${goldCount}`, unit: 'badges', accent: 'bg-amber-400' },
+    { label: 'Ready to Claim', value: `${eligibleCount}`, unit: 'unlocked', accent: 'bg-emerald-400' },
+  ]
+
   return (
-    <div className="space-y-6">
-      {/* ── Top Hero Banner (Retained structure without excessive glow) ─── */}
+    <div className="space-y-5">
+      {/* ── Top Bento Row (FinPoint + ACRU Style) ───────────────────────── */}
       {!compact && (
-        <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-card p-6 md:p-8">
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-xl">
-              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-medium text-foreground">
-                <Sparkles className="w-3.5 h-3.5 text-primary" />
-                <span>SpeakWise • Base Network</span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          {/* Left 5 cols: Hero Counter + 2x2 Tier Tiles */}
+          <div className="lg:col-span-5 rounded-3xl border border-border/70 bg-card dark:bg-[#111115] p-6 flex flex-col justify-between gap-6">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-medium text-muted-foreground">On-Chain Reputation</p>
+                <div className="flex items-center gap-2.5 mt-1.5">
+                  <span className="text-3xl font-bold tracking-tight tabular-nums">
+                    {mintedCount}
+                  </span>
+                  <span className="text-sm font-medium text-muted-foreground">/ {badgesList.length} Earned</span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 text-emerald-500 px-2.5 py-0.5 text-[11px] font-semibold">
+                    Base L2
+                  </span>
+                </div>
               </div>
-              <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
-                Verifiable Speaker Badges
-              </h2>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Earn permanent, non-transferable reputation credentials for speaking milestones, audience reviews, and organizer demand.
-              </p>
+              <div className="h-9 w-9 rounded-full border border-border/70 bg-muted/40 flex items-center justify-center">
+                <Trophy className="w-4 h-4 text-amber-500" />
+              </div>
             </div>
 
-            {/* Quick Counter Card */}
-            <div className="flex items-center gap-3.5 bg-muted/40 border border-border/60 rounded-xl p-4">
-              <div className="w-10 h-10 rounded-lg bg-background border border-border/70 flex items-center justify-center text-foreground">
-                <Trophy className="w-5 h-5 text-amber-500" />
-              </div>
-              <div>
-                <div className="text-xl font-bold text-foreground">
-                  {mintedCount} <span className="text-sm font-normal text-muted-foreground">/ {badgesList.length}</span>
+            <div className="grid grid-cols-2 gap-3">
+              {tierTiles.map((tile) => (
+                <div
+                  key={tile.label}
+                  className="rounded-2xl border border-border/50 bg-muted/30 dark:bg-[#18181D] p-3.5 space-y-1.5"
+                >
+                  <div className="flex items-center gap-2">
+                    <span className={`h-3 w-1 rounded-full ${tile.accent}`} />
+                    <span className="text-[11px] font-medium text-muted-foreground">{tile.label}</span>
+                  </div>
+                  <p className="text-base font-bold tabular-nums pl-3">
+                    {tile.value}{' '}
+                    <span className="text-[11px] font-medium text-muted-foreground">{tile.unit}</span>
+                  </p>
                 </div>
-                <div className="text-xs text-muted-foreground font-medium">
-                  Badges Earned
+              ))}
+            </div>
+          </div>
+
+          {/* Right 7 cols: Vibrant Hero Card */}
+          <div className="lg:col-span-7 rounded-3xl bg-gradient-to-br from-[#72A847] via-[#5A8E34] to-[#3A611E] text-white p-6 relative overflow-hidden flex flex-col justify-between gap-6 shadow-lg shadow-emerald-950/25">
+            <div
+              className="pointer-events-none absolute inset-0 opacity-15"
+              style={{
+                backgroundImage:
+                  'repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(255,255,255,0.25) 10px, rgba(255,255,255,0.25) 11px)',
+              }}
+            />
+
+            <div className="relative z-10 flex flex-wrap items-start justify-between gap-3">
+              <div className="space-y-1.5 max-w-lg">
+                <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-white/85">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>SpeakWise • Base Soulbound</span>
                 </div>
+                <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
+                  Verifiable Speaker Badges
+                </h2>
+                <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
+                  Permanent, non-transferable credentials for speaking milestones, audience reviews, and organizer demand.
+                </p>
               </div>
+            </div>
+
+            {/* Segmented Progress Bar */}
+            <div className="relative z-10 space-y-2">
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-white/85 font-medium">Badge Collection Progress</span>
+                <span className="font-mono font-bold">{badgeProgressPct}%</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                {Array.from({ length: progressSegments }).map((_, i) => (
+                  <div
+                    key={i}
+                    className={`h-2.5 flex-1 rounded-full transition-all ${
+                      i < filledSegments ? 'bg-white' : 'bg-white/25'
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* Action Bar */}
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-black/25 backdrop-blur-md p-2.5 border border-white/15">
+              <div className="flex items-center gap-2">
+                {isOwner && <WalletConnectButton />}
+              </div>
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <div className="cursor-help inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 text-xs text-white font-medium hover:bg-white/25 transition-colors">
+                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
+                      <span>Base Soulbound</span>
+                      <Info className="w-3 h-3 text-white/70" />
+                    </div>
+                  </TooltipTrigger>
+                  <TooltipContent className="max-w-xs text-xs p-3 space-y-1">
+                    <p className="font-semibold text-foreground">Verified Credentials</p>
+                    <p className="text-muted-foreground leading-relaxed">
+                      SpeakWise badges are recorded permanently on Base as non-transferable Soulbound tokens.
+                    </p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
             </div>
           </div>
         </div>
       )}
 
       {/* ── Filter Bar ─────────────────────────────────────────────────── */}
-      <div className="flex items-center justify-between flex-wrap gap-3 pb-2 border-b border-border/50">
+      <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-2 flex-wrap">
-          {/* Tier Tabs */}
-          <div className="flex items-center gap-1 p-1 bg-muted/40 rounded-xl border border-border/50">
+          {/* Tier Pill Tabs */}
+          <div className="flex items-center gap-1 p-1 bg-muted/50 dark:bg-[#131317] rounded-full border border-border/60">
             {[
               { id: 'all', label: 'All', count: badgesList.length },
               { id: 'bronze', label: 'Bronze', count: bronzeCount },
@@ -267,16 +355,16 @@ export function BadgesGallery({
               <button
                 key={tier.id}
                 onClick={() => setSelectedTier(tier.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold capitalize transition-all flex items-center gap-1.5 ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold capitalize transition-all flex items-center gap-1.5 ${
                   selectedTier === tier.id
-                    ? 'bg-card text-foreground shadow-sm border border-border/60'
+                    ? 'bg-foreground text-background shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
                 <span>{tier.label}</span>
                 <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
-                  selectedTier === tier.id 
-                    ? 'bg-muted text-foreground' 
+                  selectedTier === tier.id
+                    ? 'opacity-80'
                     : 'text-muted-foreground'
                 }`}>
                   {tier.count}
@@ -289,10 +377,10 @@ export function BadgesGallery({
           {mintedCount > 0 && (
             <button
               onClick={() => setStatusFilter(statusFilter === 'minted' ? 'all' : 'minted')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors flex items-center gap-1.5 ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors flex items-center gap-1.5 ${
                 statusFilter === 'minted'
-                  ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
-                  : 'bg-muted/20 border-border/50 text-muted-foreground hover:text-foreground'
+                  ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400'
+                  : 'bg-muted/30 border-border/50 text-muted-foreground hover:text-foreground'
               }`}
             >
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
@@ -303,10 +391,10 @@ export function BadgesGallery({
           {isOwner && eligibleCount > 0 && (
             <button
               onClick={() => setStatusFilter(statusFilter === 'eligible' ? 'all' : 'eligible')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors flex items-center gap-1.5 ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors flex items-center gap-1.5 ${
                 statusFilter === 'eligible'
                   ? 'bg-amber-500/15 border-amber-500/30 text-amber-400'
-                  : 'bg-muted/20 border-border/50 text-muted-foreground hover:text-foreground'
+                  : 'bg-muted/30 border-border/50 text-muted-foreground hover:text-foreground'
               }`}
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
@@ -315,28 +403,11 @@ export function BadgesGallery({
           )}
         </div>
 
-        {/* Right side: Wallet Connect (Only for profile owner) & Verification */}
-        <div className="flex items-center gap-2.5">
-          {isOwner && <WalletConnectButton />}
-
-          <TooltipProvider>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <div className="cursor-help inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-muted/40 border border-border/50 text-xs text-muted-foreground font-medium hover:text-foreground transition-colors">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Base Soulbound</span>
-                  <Info className="w-3 h-3 text-muted-foreground/70" />
-                </div>
-              </TooltipTrigger>
-              <TooltipContent className="max-w-xs text-xs p-3 space-y-1">
-                <p className="font-semibold text-foreground">Verified Credentials</p>
-                <p className="text-muted-foreground leading-relaxed">
-                  SpeakWise badges are recorded permanently on Base as non-transferable Soulbound tokens.
-                </p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-        </div>
+        {compact && isOwner && (
+          <div className="flex items-center gap-2">
+            <WalletConnectButton />
+          </div>
+        )}
       </div>
 
       {/* ── Badges Grid ─────────────────────────────────────────────────── */}

@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
-import { Loader2, Tag as TagIcon } from "lucide-react"
+import { Loader2, Tag as TagIcon } from "@/components/icons"
 import { useEvents } from "@/hooks/use-events"
 
 interface TagFilterProps {

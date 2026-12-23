@@ -1,13 +1,29 @@
 "use client"
 
 import { useCallback, useState, useEffect } from "react"
-import { Bell, Check, Loader2 } from "lucide-react"
+import { ArrowRight, Bell, Check, Loader2, X } from "@/components/icons"
 import { Button } from "@/components/ui/button"
+import Image from "next/image"
 import Link from "next/link"
 import { speakerApi, type SpeakerNotification } from "@/lib/api/speakerApi"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 type NotificationView = "unread" | "read"
+
+function extractSpeakerSlug(link?: string | null): string | null {
+  if (!link) return null
+  const match = link.match(/^\/speakers\/([^/?#]+)/)
+  return match ? match[1] : null
+}
+
+function resolveAvatarUrl(avatar?: string | null): string | null {
+  if (!avatar) return null
+  if (avatar.startsWith("http://") || avatar.startsWith("https://") || avatar.startsWith("/")) {
+    return avatar
+  }
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000"
+  return `${baseUrl.replace(/\/$/, "")}/${avatar.replace(/^\//, "")}`
+}
 
 export function Notifications({
   pageSize = 5,
@@ -21,14 +37,41 @@ export function Notifications({
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
   const [markingRead, setMarkingRead] = useState<string | null>(null)
+  const [avatarsBySlug, setAvatarsBySlug] = useState<Record<string, string | null>>({})
 
   const loadNotifications = useCallback(async () => {
     setLoading(true)
     setError("")
     try {
-      setNotifications(
-        await speakerApi.getNotifications(pageSize, showReadHistory && view === "read"),
+      const data = await speakerApi.getNotifications(
+        pageSize,
+        showReadHistory && view === "read",
       )
+      setNotifications(data)
+
+      const slugs = Array.from(
+        new Set(
+          data
+            .map((item) => extractSpeakerSlug(item.link))
+            .filter((slug): slug is string => Boolean(slug)),
+        ),
+      )
+
+      if (slugs.length > 0) {
+        const entries = await Promise.all(
+          slugs.map(async (slug) => {
+            const speaker = await speakerApi.getSpeakerBySlug(slug).catch(() => null)
+            return [slug, resolveAvatarUrl(speaker?.avatar)] as const
+          }),
+        )
+        setAvatarsBySlug((prev) => {
+          const next = { ...prev }
+          for (const [slug, avatarUrl] of entries) {
+            next[slug] = avatarUrl
+          }
+          return next
+        })
+      }
     } catch {
       setError("We couldn't load your updates. Please try again.")
     } finally {
@@ -55,8 +98,8 @@ export function Notifications({
 
   if (loading) {
     return (
-      <div className="flex items-center gap-2 rounded-lg border px-4 py-3 text-sm text-muted-foreground" aria-live="polite">
-        <Loader2 className="h-4 w-4 animate-spin" />
+      <div className="flex items-center gap-2.5 rounded-[22px] border border-border/70 bg-card dark:bg-[#131318] px-5 py-4 text-sm text-muted-foreground" aria-live="polite">
+        <Loader2 className="h-4 w-4 animate-spin text-[#72A847]" />
         Loading your updates
       </div>
     )
@@ -89,64 +132,132 @@ export function Notifications({
         </div>
       )}
       {!error && notifications.length === 0 && (
-        <p className="rounded-lg border border-dashed px-4 py-3 text-sm text-muted-foreground">
+        <p className="rounded-[22px] border border-dashed border-border/60 bg-card/50 dark:bg-[#131318]/60 px-5 py-4 text-sm text-muted-foreground">
           {view === "read"
             ? "Notifications you have read will be kept here."
             : "Follow speakers to see their new talks and upcoming event announcements here."}
         </p>
       )}
-      {notifications.map((notification) => (
+      {notifications.map((notification) => {
+        const slug = extractSpeakerSlug(notification.link)
+        const speakerAvatar = slug ? avatarsBySlug[slug] : null
+
+        return (
         <article
           key={notification.id}
-          className="flex items-start justify-between gap-3 rounded-lg border bg-card px-4 py-3"
+          className="relative flex items-start gap-4 rounded-[22px] border border-border/70 bg-card dark:bg-[#131318] p-4 sm:p-5 shadow-sm hover:border-border transition-colors"
         >
-          <div className="flex min-w-0 items-start gap-3">
-            <span
-              className={
-                view === "unread"
-                  ? "mt-0.5 h-2 w-2 shrink-0 rounded-full bg-primary"
-                  : "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground"
-              }
-              aria-label={view === "unread" ? "Unread" : "Read"}
-            >
-              {view === "read" && <Check className="h-3 w-3" aria-hidden="true" />}
-            </span>
-            <div className="min-w-0">
-              <p className="text-sm">{notification.message}</p>
-              <time className="mt-1 block text-xs text-muted-foreground" dateTime={notification.created_at}>
-                {new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(notification.created_at))}
-              </time>
-              {notification.link && (
-                <Link
-                  href={notification.link}
-                  className="mt-2 inline-block text-sm font-medium text-primary underline-offset-4 hover:underline"
-                  onClick={() => void markAsRead(notification)}
-                >
-                  View update
-                </Link>
+          {/* Left Speaker / Brand Picture Tile */}
+          <div className="relative h-12 w-12 shrink-0">
+            <div className="relative h-full w-full rounded-2xl overflow-hidden border border-border/60 bg-muted/60 dark:bg-white/[0.04] flex items-center justify-center">
+              {speakerAvatar ? (
+                <Image
+                  src={speakerAvatar}
+                  alt="Speaker"
+                  fill
+                  sizes="48px"
+                  className="object-cover"
+                />
+              ) : (
+                <>
+                  <Image
+                    src="/logo-black.png"
+                    alt="SpeakWise"
+                    width={28}
+                    height={28}
+                    className="block dark:hidden object-contain"
+                  />
+                  <Image
+                    src="/logo-white.png"
+                    alt="SpeakWise"
+                    width={28}
+                    height={28}
+                    className="hidden dark:block object-contain"
+                  />
+                </>
               )}
             </div>
+            {view === "unread" && (
+              <span
+                className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-[#72A847] ring-2 ring-card dark:ring-[#131318]"
+                aria-label="Unread"
+              />
+            )}
           </div>
+
+          {/* Center Content + Pill Actions */}
+          <div className="min-w-0 flex-1 space-y-2.5 pr-6">
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-sm font-semibold text-foreground leading-tight">
+                  Speaker Update
+                </h3>
+                <time
+                  className="text-[11px] text-muted-foreground font-medium"
+                  dateTime={notification.created_at}
+                >
+                  · {new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(notification.created_at))}
+                </time>
+              </div>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                {notification.message}
+              </p>
+            </div>
+
+            {(notification.link || view === "unread") && (
+              <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                {notification.link && (
+                  <Link
+                    href={notification.link}
+                    onClick={() => void markAsRead(notification)}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#72A847] hover:bg-[#5E8D38] text-white px-4 py-1.5 text-xs font-semibold transition-colors shadow-xs"
+                  >
+                    <span>View Update</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                )}
+                {view === "unread" && (
+                  <button
+                    type="button"
+                    disabled={markingRead === notification.id}
+                    onClick={() => void markAsRead(notification)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background/50 hover:bg-muted px-4 py-1.5 text-xs font-medium text-foreground transition-colors disabled:opacity-50"
+                  >
+                    {markingRead === notification.id ? (
+                      <Loader2 className="h-3 w-3 animate-spin" />
+                    ) : (
+                      <Check className="h-3 w-3" />
+                    )}
+                    <span>Mark as read</span>
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Top-right Dismiss / Read Badge */}
           {view === "unread" ? (
-            <Button
-              variant="ghost"
-              size="sm"
-              className="shrink-0"
+            <button
+              type="button"
               disabled={markingRead === notification.id}
               onClick={() => void markAsRead(notification)}
-              aria-label="Mark notification as read"
+              aria-label="Dismiss notification"
+              className="absolute top-3.5 right-3.5 h-7 w-7 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors"
             >
               {markingRead === notification.id ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
               ) : (
-                <Check className="h-4 w-4" />
+                <X className="h-4 w-4" />
               )}
-            </Button>
+            </button>
           ) : (
-            <span className="shrink-0 self-center text-xs text-muted-foreground">Read</span>
+            <span className="shrink-0 self-start rounded-full bg-muted/60 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+              Read
+            </span>
           )}
         </article>
-      ))}
+        )
+      })}
     </section>
   )
 }

@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { Globe, Calendar } from "lucide-react"
+import { Globe, Calendar } from "@/components/icons"
 import { Sparkle } from "@phosphor-icons/react"
 import { cn } from "@/lib/utils"
 import type { OrganizationProfile } from "@/lib/api/organizationApi"

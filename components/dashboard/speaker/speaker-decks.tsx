@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useRef, useState } from "react"
-import { FileUp, Trash2, FileText, Loader2, Upload, AlertCircle } from "lucide-react"
+import { FileUp, Trash2, FileText, Loader2, Upload, AlertCircle } from "@/components/icons"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"

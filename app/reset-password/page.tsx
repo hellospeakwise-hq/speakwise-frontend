@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input'
 import { authApiSimple } from '@/lib/api/authApiSimple'
 import { toast } from 'sonner'
-import { Loader2, Eye, EyeOff, CheckCircle, AlertCircle } from 'lucide-react'
+import { Loader2, Eye, EyeOff, CheckCircle, AlertCircle } from "@/components/icons"
 
 function ResetPasswordContent() {
     const [password, setPassword] = useState('')

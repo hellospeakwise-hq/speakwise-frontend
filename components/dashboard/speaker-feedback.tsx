@@ -1,6 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Star } from "lucide-react"
+import { Star } from "@/components/icons"
 
 export function SpeakerFeedback() {
   // Sample data - in a real app, this would come from an API

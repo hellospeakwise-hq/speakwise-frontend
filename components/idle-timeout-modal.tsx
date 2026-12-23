@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from "react"
 import { useAuth } from "@/contexts/auth-context"
-import { LogOut, ArrowRight, Loader2 } from "lucide-react"
+import { LogOut, ArrowRight, Loader2 } from "@/components/icons"
 import { refreshTokenNow } from "@/lib/utils/tokenRefresh"
 
 const IDLE_TIMEOUT_MS = 15 * 60 * 1000   // 15 minutes of inactivity

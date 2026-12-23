@@ -9,7 +9,7 @@ import {
     Bold, Italic, List, ListOrdered,
     Heading2, Heading3, Link as LinkIcon,
     Undo, Redo, Minus,
-} from 'lucide-react'
+} from "@/components/icons"
 import { cn } from '@/lib/utils'
 
 interface RichTextEditorProps {

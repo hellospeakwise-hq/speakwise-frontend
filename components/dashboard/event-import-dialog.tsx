@@ -26,7 +26,7 @@ import {
   ArrowRight,
   Ticket,
   Image as ImageIcon,
-} from "lucide-react"
+} from "@/components/icons"
 import { eventsApi, type EventImportPreview } from "@/lib/api/events"
 
 interface EventImportDialogProps {

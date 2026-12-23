@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Settings } from 'lucide-react'
+import { Settings } from "@/components/icons"
 import {
     Select,
     SelectContent,

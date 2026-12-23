@@ -33,7 +33,7 @@ import {
   Clock,
   Plus,
   Globe
-} from "lucide-react"
+} from "@/components/icons"
 import Link from "next/link"
 import { eventsApi } from "@/lib/api/events"
 import { type EventImportPreview } from "@/lib/api/events"

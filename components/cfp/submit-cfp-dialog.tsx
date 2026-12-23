@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Loader2, Send } from 'lucide-react'
+import { Loader2, Send } from "@/components/icons"
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import {

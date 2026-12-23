@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from "react"
-import { Calendar, MapPin, User, Loader2, Building2, MessageSquare } from "lucide-react"
+import { Calendar, MapPin, User, Loader2, Building2, MessageSquare } from "@/components/icons"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"

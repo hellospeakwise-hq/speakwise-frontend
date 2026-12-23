@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react"
 import Link from "next/link"
-import { ChevronDown, ArrowUpRight, Check, Loader2 } from "lucide-react"
+import { ChevronDown, ArrowUpRight, Check, Loader2 } from "@/components/icons"
 import { cn } from "@/lib/utils"
 import { feedbackAPI, type Feedback } from "@/lib/api/feedbackApi"
 import { experiencesApi, type SpeakerExperience } from "@/lib/api/experiencesApi"

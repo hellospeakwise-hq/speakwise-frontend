@@ -6,7 +6,7 @@ import {
     Mic, Globe, Lock, Eye, EyeOff, Trash2, QrCode,
     Star, MessageSquare, RefreshCw, Plus, Copy, Check,
     Loader2, X, ChevronDown,
-} from 'lucide-react'
+} from "@/components/icons"
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'

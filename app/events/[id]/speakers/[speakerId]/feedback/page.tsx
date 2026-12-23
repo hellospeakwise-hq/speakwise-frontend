@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
-import { ChevronLeft } from "lucide-react"
+import { ChevronLeft } from "@/components/icons"
 import { FeedbackVerification } from "@/components/events/feedback-verification"
 import { toast } from "sonner"
 

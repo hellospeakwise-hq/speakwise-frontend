@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Eye, Pencil, Bold, Italic, List, Heading2, Link as LinkIcon, Code } from 'lucide-react'
+import { Eye, Pencil, Bold, Italic, List, Heading2, Link as LinkIcon, Code } from "@/components/icons"
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/utils'

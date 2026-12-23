@@ -1,4 +1,4 @@
-import { QrCode, Star, LineChart, CalendarPlus, Users, Bell } from "lucide-react"
+import { QrCode, Star, LineChart, CalendarPlus, Users, Bell } from "@/components/icons"
 
 const flows = [
   {

@@ -3,7 +3,7 @@
 import { useState, use, useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft } from "@/components/icons";
 import { SpeakerManager } from "@/components/events/speaker-manager";
 import { eventsApi } from "@/lib/api/events";
 import { useAuth } from "@/contexts/auth-context";

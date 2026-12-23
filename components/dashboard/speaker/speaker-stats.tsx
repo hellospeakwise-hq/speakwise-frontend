@@ -5,7 +5,7 @@ import { feedbackAPI } from "@/lib/api/feedbackApi"
 import { speakerRequestApi } from "@/lib/api/speakerRequestApi"
 import { eventsApi } from "@/lib/api/events"
 import { cn } from "@/lib/utils"
-import { TrendingUp, MessageSquare, CalendarCheck, Star } from "lucide-react"
+import { TrendingUp, MessageSquare, CalendarCheck, Star } from "@/components/icons"
 
 interface SpeakerStatsData {
   averageRating: number | null

@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Calendar, MessageSquare, Star, TrendingUp } from "lucide-react"
+import { Calendar, MessageSquare, Star, TrendingUp } from "@/components/icons"
 
 export function SpeakerStats() {
   // Sample data - in a real app, this would come from an API

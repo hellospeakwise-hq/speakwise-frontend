@@ -4,7 +4,7 @@ import { useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { useAuth } from "@/contexts/auth-context"
 import { ProtectedRoute } from "@/components/auth/protected-route"
-import { Loader2 } from "lucide-react"
+import { Loader2 } from "@/components/icons"
 
 export default function DashboardPage() {
   const { user, loading } = useAuth()

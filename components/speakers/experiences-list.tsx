@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from "react"
-import { Calendar, ExternalLink, Video, Award, FileText, ChevronLeft, ChevronRight } from "lucide-react"
+import { Calendar, ExternalLink, Video, Award, FileText, ChevronLeft, ChevronRight } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import {
     Card,

@@ -1,4 +1,4 @@
-import { MessageSquare, UserCircle, Calendar, Shield, BarChart, Globe } from "lucide-react"
+import { MessageSquare, UserCircle, Calendar, Shield, BarChart, Globe } from "@/components/icons"
 
 export function FeaturesSection() {
   const features = [
