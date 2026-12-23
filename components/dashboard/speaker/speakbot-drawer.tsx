@@ -10,7 +10,7 @@ import {
   Target,
   Award,
   X,
-} from "lucide-react"
+} from "@/components/icons"
 import {
   Sheet,
   SheetContent,

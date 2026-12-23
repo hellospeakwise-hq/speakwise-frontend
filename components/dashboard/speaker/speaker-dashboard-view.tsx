@@ -17,7 +17,7 @@ import {
   Settings,
   Plus,
   MessageSquare,
-} from "lucide-react"
+} from "@/components/icons"
 
 // ACRU Components
 import { AcruHeroChart } from "@/components/dashboard/speaker/acru/AcruHeroChart"
@@ -48,7 +48,7 @@ const QrQuickAccess = dynamic(
 )
 
 const TAB_CLASS =
-  "rounded-none border-b-2 border-transparent data-[state=active]:border-foreground data-[state=active]:text-foreground data-[state=active]:bg-transparent text-muted-foreground hover:text-foreground transition-colors px-3 pb-3 pt-1 text-sm font-medium"
+  "rounded-full data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-xs text-muted-foreground hover:text-foreground transition-all px-4 py-1.5 text-xs sm:text-sm font-medium"
 
 export function SpeakerDashboardView() {
   const { user } = useAuth()
@@ -180,8 +180,8 @@ export function SpeakerDashboardView() {
 
       {/* ── NAVIGATION TABS ──────────────────────────────────────────────────── */}
       <Tabs defaultValue="overview" value={activeTab} onValueChange={setActiveTab}>
-        <div className="border-b border-border/70 pb-0">
-          <TabsList className="w-full justify-start overflow-x-auto scrollbar-none bg-transparent rounded-none p-0 h-auto gap-1 flex-nowrap">
+        <div className="pb-1">
+          <TabsList className="w-fit max-w-full justify-start overflow-x-auto scrollbar-none bg-muted/50 dark:bg-[#131317] border border-border/60 rounded-full p-1 h-auto gap-1 flex-nowrap">
             <TabsTrigger value="overview" className={TAB_CLASS}>
               Overview
             </TabsTrigger>

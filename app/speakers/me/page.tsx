@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Loader2, ChevronLeft } from 'lucide-react';
+import { Loader2, ChevronLeft } from "@/components/icons";
 import { useAuth } from '@/contexts/auth-context';
 import { speakerApi, Speaker } from '@/lib/api/speakerApi';
 import { SpeakerProfile } from '@/components/speakers/speaker-profile';

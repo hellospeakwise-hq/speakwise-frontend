@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { Loader2 } from "lucide-react";
+import { Loader2 } from "@/components/icons";
 import { speakerApi, type Speaker, getSpeakerSlug } from "@/lib/api/speakerApi";
 import { getAvatarUrl } from "@/lib/utils";
 

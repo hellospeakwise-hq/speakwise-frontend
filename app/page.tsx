@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowRight, ArrowUpRight, QrCode, MessageSquare, TrendingUp, Star, Users, BarChart3, Zap } from "lucide-react"
+import { ArrowRight, ArrowUpRight, QrCode, MessageSquare, TrendingUp, Star, Users, BarChart3, Zap } from "@/components/icons"
 import { useAuth } from "@/contexts/auth-context"
 import { useEffect, useState } from "react"
 import { motion, useReducedMotion } from "framer-motion"

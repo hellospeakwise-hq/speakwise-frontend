@@ -1,8 +1,8 @@
 'use client'
 
 import type { ElementType } from "react"
-import { Link2, Mail } from "lucide-react"
-import { FaWhatsapp, FaLinkedin, FaFacebook, FaXTwitter } from "react-icons/fa6"
+import { Link2, Mail } from "@/components/icons"
+import { FaWhatsapp, FaLinkedin, FaFacebook, FaXTwitter } from "@/components/icons"
 import { toast } from "sonner"
 
 interface ShareTalkProps {

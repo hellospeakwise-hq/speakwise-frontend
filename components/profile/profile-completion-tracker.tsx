@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { CheckCircle2, Circle, ChevronDown, ChevronUp, User, Building2, FileText, MapPin, Image as ImageIcon, Tags, Mic } from "lucide-react"
+import { CheckCircle2, Circle, ChevronDown, ChevronUp, User, Building2, FileText, MapPin, Image as ImageIcon, Tags, Mic } from "@/components/icons"
 import { cn } from "@/lib/utils"
 import { calculateProfileCompletion } from "@/lib/utils/profile-completion"
 

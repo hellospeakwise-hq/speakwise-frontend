@@ -1,5 +1,5 @@
-import { Users, Mic, Building } from "lucide-react"
-import { Check } from "lucide-react"
+import { Users, Mic, Building } from "@/components/icons"
+import { Check } from "@/components/icons"
 
 export function UserTypesSection() {
   const userTypes = [

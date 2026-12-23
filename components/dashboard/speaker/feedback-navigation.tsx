@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ArrowLeft, MessageSquare, Layers } from "lucide-react"
+import { ArrowLeft, MessageSquare, Layers } from "@/components/icons"
 import { cn } from "@/lib/utils"
 
 export function FeedbackNavigation() {

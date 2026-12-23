@@ -4,7 +4,7 @@ import { useState, useMemo } from "react"
 import { CountryFilter } from "@/components/events/country-filter"
 import { EventsList } from "@/components/events/events-list"
 import { Input } from "@/components/ui/input"
-import { Calendar, Search, X } from "lucide-react"
+import { Calendar, Search, X } from "@/components/icons"
 import { cn } from "@/lib/utils"
 
 type Period = "all" | "upcoming" | "past"

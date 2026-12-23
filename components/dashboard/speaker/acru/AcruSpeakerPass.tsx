@@ -15,7 +15,7 @@ import {
   Copy,
   ArrowRight,
   Loader2,
-} from "lucide-react"
+} from "@/components/icons"
 import {
   DropdownMenu,
   DropdownMenuContent,

@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { Cookie } from "lucide-react"
+import { Cookie } from "@/components/icons"
 import Link from "next/link"
 
 const COOKIE_CONSENT_KEY = "sw_cookie_consent"

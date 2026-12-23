@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input'
 import { authApiSimple } from '@/lib/api/authApiSimple'
 import { toast } from 'sonner'
-import { Loader2, ArrowLeft, CheckCircle } from 'lucide-react'
+import { Loader2, ArrowLeft, CheckCircle } from "@/components/icons"
 
 export default function ForgotPasswordPage() {
     const [email, setEmail] = useState('')

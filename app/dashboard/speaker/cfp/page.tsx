@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { Plus, Loader2, CheckCircle, XCircle, Clock, Pencil, ExternalLink, Trash2 } from 'lucide-react'
+import { Plus, Loader2, CheckCircle, XCircle, Clock, Pencil, ExternalLink, Trash2 } from "@/components/icons"
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { cfpApi, type CFPSubmission, TALK_TYPE_LABELS } from '@/lib/api/cfpApi'

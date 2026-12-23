@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState, useEffect, useMemo } from "react"
-import { ChevronDown, Check, Award, Users, Star, TrendingUp } from "lucide-react"
+import { ChevronDown, Check, Award, Users, Star, TrendingUp } from "@/components/icons"
 import { cn } from "@/lib/utils"
 import { feedbackAPI, type Feedback } from "@/lib/api/feedbackApi"
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { Calendar, MapPin, Clock, Globe, ArrowLeft, ArrowUpRight, ExternalLink, TicketCheck } from "lucide-react"
+import { Calendar, MapPin, Clock, Globe, ArrowLeft, ArrowUpRight, ExternalLink, TicketCheck } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { useState, useEffect } from "react"
 import { motion, useReducedMotion } from "framer-motion"

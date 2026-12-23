@@ -1,7 +1,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { Metadata } from "next"
-import { CalendarDays, User, FileText } from "lucide-react"
+import { CalendarDays, User, FileText } from "@/components/icons"
 import { listBlogs } from "@/lib/api/blogApi"
 
 export const metadata: Metadata = {

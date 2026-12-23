@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, Send, FileText } from 'lucide-react'
+import { ArrowLeft, Send, FileText } from "@/components/icons"
 import { motion, useReducedMotion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { eventsApi } from '@/lib/api/events'

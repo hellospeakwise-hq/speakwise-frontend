@@ -5,7 +5,7 @@ import { use } from "react"
 import { EventDetails } from "@/components/events/event-details"
 import { SpeakersList } from "@/components/events/speakers-list"
 import { Button } from "@/components/ui/button"
-import { ChevronLeft, Settings } from "lucide-react"
+import { ChevronLeft, Settings } from "@/components/icons"
 import { useAuth } from "@/contexts/auth-context"
 
 export default function EventPage({ params }: { params: Promise<{ id: string }> }) {

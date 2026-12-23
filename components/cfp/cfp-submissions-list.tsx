@@ -5,7 +5,7 @@ import {
     CheckCircle, XCircle, Loader2, FileText,
     Search, ChevronRight, X, ExternalLink, SlidersHorizontal,
     Users,
-} from 'lucide-react'
+} from "@/components/icons"
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {

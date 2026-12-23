@@ -5,7 +5,7 @@ import { ProtectedRoute } from "@/components/auth/protected-route"
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import { organizationApi, type OrganizationProfile } from "@/lib/api/organizationApi"
-import { Building2, Clock, CheckCircle2, XCircle } from "lucide-react"
+import { Building2, Clock, CheckCircle2, XCircle } from "@/components/icons"
 
 export default function OrganizerDashboardPage() {
     const [org, setOrg] = useState<OrganizationProfile | null>(null)

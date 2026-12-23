@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowRight } from "lucide-react"
+import { ArrowRight } from "@/components/icons"
 import { SpeakBotMark } from "@/components/speakbot/speakbot-logo"
 
 interface SpeakBotQuickCardProps {

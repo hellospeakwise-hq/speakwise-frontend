@@ -2,7 +2,7 @@
 
 import React from "react"
 import Link from "next/link"
-import { Pencil, ArrowRight, Sparkles } from "lucide-react"
+import { Pencil, ArrowRight, Sparkles } from "@/components/icons"
 
 interface AcruMiddleRowProps {
   completionPercentage?: number

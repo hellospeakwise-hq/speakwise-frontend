@@ -106,7 +106,11 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={cn(fontSans.variable, fontHeading.variable)}
+      suppressHydrationWarning
+    >
       <head>
         {/* PWA Meta Tags */}
         <meta name="application-name" content="SpeakWise" />
@@ -166,8 +170,6 @@ export default function RootLayout({
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased",
-          fontSans.variable,
-          fontHeading.variable,
           fontSans.className
         )}
         suppressHydrationWarning

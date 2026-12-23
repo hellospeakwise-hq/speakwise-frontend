@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useState, useMemo, useRef } from "react"
 import { useSearchParams, useRouter } from "next/navigation"
-import { Filter, MessageSquare, ChevronLeft, ChevronRight, X } from "lucide-react"
+import { Filter, MessageSquare, ChevronLeft, ChevronRight, X } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { feedbackAPI, type Feedback } from "@/lib/api/feedbackApi"

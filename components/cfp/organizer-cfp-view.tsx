@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { FileText, PlayCircle } from 'lucide-react'
+import { FileText, PlayCircle } from "@/components/icons"
 import {
     Select,
     SelectContent,

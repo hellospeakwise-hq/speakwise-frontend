@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useState, useMemo, useRef } from "react"
 import { useSearchParams } from "next/navigation"
-import { MessageSquare, ChevronLeft, ChevronRight, Search, CheckCircle2 } from "lucide-react"
+import { MessageSquare, ChevronLeft, ChevronRight, Search, CheckCircle2 } from "@/components/icons"
 import Link from "next/link"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"

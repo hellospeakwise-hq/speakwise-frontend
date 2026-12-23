@@ -1,4 +1,4 @@
-import { Github, TrendingUp, Globe } from "lucide-react"
+import { Github, TrendingUp, Globe } from "@/components/icons"
 
 export function AboutHero() {
   return (

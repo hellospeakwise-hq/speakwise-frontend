@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import { Calendar, MapPin, Users, Check, X, Loader2, Building2 } from "lucide-react"
+import { Calendar, MapPin, Users, Check, X, Loader2, Building2 } from "@/components/icons"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"

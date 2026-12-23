@@ -8,7 +8,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { ChevronDown, X } from 'lucide-react'
+import { ChevronDown, X } from "@/components/icons"
 import { useEvents } from '@/hooks/use-events'
 
 interface Country {

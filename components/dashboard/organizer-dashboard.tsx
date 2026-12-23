@@ -8,7 +8,7 @@ import {
   Megaphone,
   LayoutDashboard,
   ExternalLink,
-} from "lucide-react"
+} from "@/components/icons"
 import { useOrganizerEvents } from "@/hooks/use-organizer-events"
 import { EventManagementTable } from "@/components/dashboard/event-management-table"
 import Link from "next/link"

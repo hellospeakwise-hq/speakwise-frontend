@@ -8,7 +8,7 @@ import { SpeakersList } from "@/components/events/speakers-list"
 import { TagManager } from "@/components/events/tag-manager"
 import { TagCreator } from "@/components/events/tag-creator"
 import { CFPSettings } from "@/components/cfp/cfp-settings"
-import { ChevronLeft } from "lucide-react"
+import { ChevronLeft } from "@/components/icons"
 import { useAuth } from "@/contexts/auth-context"
 import { useRouter } from "next/navigation"
 

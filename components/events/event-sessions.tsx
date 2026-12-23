@@ -7,7 +7,7 @@ import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Clock, Loader2, User, MessageSquare, Search, X } from "lucide-react";
+import { Clock, Loader2, User, MessageSquare, Search, X } from "@/components/icons";
 import { apiClient } from '@/lib/api/base';
 import { speakerApi, type Speaker, getSpeakerSlug } from '@/lib/api/speakerApi';
 import { getAvatarUrl } from '@/lib/utils';

@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Sparkles, Mail, CheckCircle } from "lucide-react"
+import { Sparkles, Mail, CheckCircle } from "@/components/icons"
 
 export default function WaitlistPage() {
   const [email, setEmail] = useState("")

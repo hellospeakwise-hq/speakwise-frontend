@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
-import { ArrowUpRight, ChevronDown, Check, Plus, Loader2 } from "lucide-react"
+import { ArrowUpRight, ChevronDown, Check, Plus, Loader2 } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { experiencesApi } from "@/lib/api/experiencesApi"

@@ -13,7 +13,7 @@ import {
   Mic,
   Award,
   ChevronDown,
-} from "lucide-react"
+} from "@/components/icons"
 
 // Desktop feature components adapted for mobile
 import { AcruSpeakerPass } from "@/components/dashboard/speaker/acru/AcruSpeakerPass"

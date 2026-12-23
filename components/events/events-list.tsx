@@ -1,7 +1,7 @@
 "use client"
 import Link from "next/link"
 import Image from "next/image"
-import { Calendar, MapPin, ImageIcon, Loader2, LayoutGrid, List } from "lucide-react"
+import { Calendar, MapPin, ImageIcon, Loader2, LayoutGrid, List } from "@/components/icons"
 import { useMemo, useState } from "react"
 import { formatDateFromMaybe, isEventUpcoming, isEventPast } from '@/lib/utils/event-utils'
 import { getEventImageUrl } from '@/lib/utils/event-utils'

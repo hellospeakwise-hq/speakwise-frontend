@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useAccount, useConnect, useDisconnect, useChainId, useSwitchChain } from 'wagmi';
 import { baseSepolia } from 'wagmi/chains';
 import { Button } from '@/components/ui/button';
-import { Wallet, LogOut, AlertTriangle, ChevronDown, ChevronRight, Loader2 } from 'lucide-react';
+import { Wallet, LogOut, AlertTriangle, ChevronDown, ChevronRight, Loader2 } from "@/components/icons";
 import {
   DropdownMenu,
   DropdownMenuContent,

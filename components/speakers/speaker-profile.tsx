@@ -11,7 +11,7 @@ import {
   Loader2, ExternalLink, Building2, UserPlus, UserMinus,
   Users, Mic, Zap, Award,
   Star, ChevronRight, Sparkles, Link as LinkIcon,
-} from 'lucide-react';
+} from "@/components/icons";
 import { speakerApi, type Speaker, type FollowPerson } from '@/lib/api/speakerApi';
 import { experiencesApi } from '@/lib/api/experiencesApi';
 import { badgesApi, type BackendSpeakerBadge } from '@/lib/api/badgesApi';

@@ -3,7 +3,7 @@
 import { useState, useEffect, use, useMemo } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Building2, Globe, Mail, Calendar, ExternalLink, ChevronLeft, Clock, Loader2, MapPin, Search, X } from "lucide-react"
+import { Building2, Globe, Mail, Calendar, ExternalLink, ChevronLeft, Clock, Loader2, MapPin, Search, X } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"

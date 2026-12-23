@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Building2, Search, Filter } from "lucide-react"
+import { Building2, Search, Filter } from "@/components/icons"
 // Building2 kept for empty-state illustration below
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"

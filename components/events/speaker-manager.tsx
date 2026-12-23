@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Loader2, Search, UserPlus } from "lucide-react";
+import { Loader2, Search, UserPlus } from "@/components/icons";
 import { EventSpeakers } from './event-speakers';
 import { speakerApi, type Speaker } from "@/lib/api/speakerApi";
 import { useToast } from "@/components/ui/use-toast";

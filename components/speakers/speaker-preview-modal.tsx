@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { Speaker, getSpeakerSlug } from '@/lib/api/speakerApi'
 import { Button } from '@/components/ui/button'
-import { X, Calendar, Plus } from 'lucide-react'
+import { X, Calendar, Plus } from "@/components/icons"
 import Link from 'next/link'
 import Image from 'next/image'
 import { getAvatarUrl } from '@/lib/utils'

@@ -5,7 +5,7 @@ import { useParams } from 'next/navigation'
 import Image from 'next/image'
 import {
     Send, CheckCircle2, XCircle, Loader2, Clock, AlertTriangle, Mic, Calendar,
-} from 'lucide-react'
+} from "@/components/icons"
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { Input } from '@/components/ui/input'

@@ -1,4 +1,4 @@
-import { Database, Network, TrendingUp, Rocket } from "lucide-react"
+import { Database, Network, TrendingUp, Rocket } from "@/components/icons"
 
 export function AboutMission() {
   const values = [

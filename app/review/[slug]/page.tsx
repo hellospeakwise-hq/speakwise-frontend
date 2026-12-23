@@ -7,7 +7,7 @@ import Image from 'next/image'
 import {
     Star, MessageSquare, Send, CheckCircle2, XCircle,
     Loader2, Mic, Clock, Tag, ChevronLeft,
-} from 'lucide-react'
+} from "@/components/icons"
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { Badge } from '@/components/ui/badge'
